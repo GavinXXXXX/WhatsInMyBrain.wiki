@@ -23,7 +23,7 @@
 
  Please choose from the menu: [N]         選項輸入提示
 ```
-第一層主選單請選N
+第一層主選單請選N, 我們用簡單模式即可
 ```dos
  Please specify how the list of domain names that will be included in the
  certificate should be determined. If you choose for one of the "all bindings"
@@ -36,12 +36,38 @@
  C: Abort                                 放棄回主選單
 
  How shall we determine the domain(s) to include in the certificate?: [2]
+```
+選單中灰色的選項為disabled, 因為我們的伺服器沒有IIS所以選項1為灰色. 這邊我們選 2 手動輸入
 
+```dos
 Description:         A host name to get a certificate for. This may be a
                      comma-separated list.
 
  Host: [example.com,*.example.com]
 ```
 
-為了同時可以讓example.com, www.example.com兩個網域可以涵蓋在這個憑證中, 也考慮到未來若新增其他的子網域(www2, www3)也可以適用, 因此我們這邊用萬用字元 *.example.com, 如此一來這憑證就更方便了. 此輸入順序, 憑證會第一個網域為主要的網域名稱, 後面的網域為alternative subject
+為了同時可以讓example.com, www.example.com兩個網域可以涵蓋在這個憑證中, 也考慮到未來若新增其他的子網域(www2, www3)也可以適用, 我們用萬用字元 *.example.com, 如此一來這單一憑證適用範圍就更多了. 此輸入順序, 憑證會第一個網域為主要的網域名稱, 後面的網域為alternative subject
 
+```dos
+ The ACME server will need to verify that you are the owner of the domain
+ names that you are requesting the certificate for. This happens both during
+ initial setup *and* for every future renewal. There are two main methods of
+ doing so: answering specific http requests (http-01) or create specific dns
+ records (dns-01). For wildcard identifiers the latter is the only option.
+ Various additional plugins are available from
+ https://github.com/win-acme/win-acme/.
+
+ 1: [http] Save verification files on (network) path
+ 2: [http] Serve verification files from memory
+ 3: [http] Upload verification files via FTP(S)
+ 4: [http] Upload verification files via SSH-FTP
+ 5: [http] Upload verification files via WebDav
+ 6: [dns] Create verification records manually (auto-renew not possible)
+ 7: [dns] Create verification records with acme-dns (https://github.com/joohoi/acme-dns)
+ 8: [dns] Create verification records with your own script
+ 9: [tls-alpn] Answer TLS verification request from win-acme
+ <Enter>: Abort
+
+ How would you like prove ownership for the domain(s)?: [6]
+```
+當要求產生的憑證包含多個網域名稱,產生器會要求進行網域驗證, 本範例只會要求驗證 example.com, 但若有輸入www.example.com, 就會同時要求兩個網域的驗證
